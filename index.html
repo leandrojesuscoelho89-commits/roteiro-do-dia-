@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle - Logística Pro</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        
+        /* Cores vivas e fundo escuro contrastante */
+        body { 
+            background-color: #0d1117; 
+            color: #f0f6fc; 
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Topo Robusto */
+        header { 
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            padding: 20px; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+        header h1 { font-size: 22px; color: #000; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        header p { font-size: 12px; color: #111; font-weight: 600; margin-top: 5px; }
+
+        /* Dashboard de Contagem Rápida */
+        .dash-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #161b22;
+            border: 2px solid #21262d;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        .card.pendente-card { border-color: #ff9f43; }
+        .card.concluido-card { border-color: #10b981; }
+        .card-num { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 5px; }
+        .card-num.yellow { color: #ff9f43; }
+        .card-num.green { color: #10b981; }
+        .card-txt { font-size: 11px; text-transform: uppercase; color: #8b949e; font-weight: bold; }
+
+        /* Seletores de Carga */
+        .config-box {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .input-group { margin-bottom: 12px; }
+        .input-group:last-child { margin-bottom: 0; }
+        .input-group label { font-size: 11px; font-weight: bold; color: #58a6ff; text-transform: uppercase; display: block; margin-bottom: 6px; }
+        select, input { 
+            width: 100%; 
+            background-color: #0d1117; 
+            border: 2px solid #30363d; 
+            color: #ffffff; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-size: 14px; 
+            font-weight: 600;
+            outline: none; 
+            transition: 0.2s;
+        }
+        select:focus, input:focus { border-color: #58a6ff; }
+
+        /* Área de Leitura (Bipagem) */
+        .scanner-container { 
+            background: #1f1a04;
+            border: 2px dashed #ff9f43; 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            text-align: center;
+        }
+        .scanner-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #ff9f43; text-transform: uppercase; }
+        .scanner-container input { background-color: #0d1117; border: 2px solid #ff9f43; text-align: center; font-size: 16px; letter-spacing: 1px; }
+
+        /* Lista das Notas Criadas */
+        .list-title { font-size: 12px; font-weight: 800; color: #8b949e; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .history-list { display: flex; flex-direction: column; gap: 10px; }
+        
+        .history-item { 
+            background-color: #161b22; 
+            border: 1px solid #30363d; 
+            border-radius: 8px; 
+            padding: 14px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .item-left { display: flex; align-items: center; gap: 12px; }
+        .status-indicator { width: 6px; height: 26px; border-radius: 3px; background-color: #ff9f43; }
+        .status-indicator.success { background-color: #10b981; }
+        .nf-number { font-weight: 800; font-size: 16px; color: #ffffff; }
+        .nf-details { font-size: 11px; color: #8b949e; margin-top: 2px; }
+        
+        /* Botão Concluir com Brilho Intenso */
+        .btn-concluir { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none; 
+            color: #000; 
+            padding: 10px 16px; 
+            border-radius: 6px; 
+            font-size: 12px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        .text-concluido { 
+            color: #10b981; 
+            font-size: 13px; 
+            font-weight: 800; 
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Logística Pro</h1>
+        <p>Controle de Transporte & Notas Fiscais</p>
+    </header>
+
+    <!-- Cards do Dashboard -->
+    <div class="dash-cards">
+        <div class="card pendente-card">
+            <div class="card-num yellow" id="count-pendentes">0</div>
+            <div class="card-txt">Pendentes</div>
+        </div>
+        <div class="card concluido-card">
+            <div class="card-num green" id="count-concluidos">0</div>
+            <div class="card-txt">Concluídas</div>
+        </div>
+    </div>
+
+    <!-- Filtros de Operação -->
+    <div class="config-box">
+        <div class="input-group">
+            <label>Roteiro Atual</label>
+            <select id="roteiro-select"></select>
+        </div>
+        <div class="input-group">
+            <label>Transportadora / Veículo</label>
+            <select id="transport-select">
+                <option value="Frota Própria">Frota Própria</option>
+                <option value="Alfa Transportes">Alfa Transportes</option>
+                <option value="LogMais">LogMais</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Entrada do Scanner -->
+    <div class="scanner-container">
+        <div class="scanner-title">⚡ Scanner de Código de Barras ativo ⚡</div>
+        <input type="text" id="barcode-input" placeholder="Bipe a Nota Fiscal aqui..." autofocus>
+    </div>
+
+    <div class="list-title">Lista de Notas do Turno</div>
+    <div id="scanned-list" class="history-list"></div>
+
+    <!-- Conexão Firebase do Google -->
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, query, orderBy } from "https://gstatic.com";
+
+        // Ajusta automaticamente a data do roteiro para o dia de hoje
+        const hoje = new Date().toLocaleDateString('pt-BR');
+        document.getElementById('roteiro-select').innerHTML = `
+            <option>${hoje} — Turno Manhã</option>
+            <option>${hoje} — Turno Tarde</option>
+            <option>${hoje} — Turno Noite</option>
+        `;
+
+        // INSIRA AS SUAS CREDENCIAIS DO FIREBASE DO PASSO ANTERIOR AQUI:
+        const firebaseConfig = {
+            apiKey: "SUA_API_KEY",
+            authDomain: "SEU_AUTH_DOMAIN",
+            projectId: "SEU_PROJECT_ID",
+            storageBucket: "SEU_STORAGE_BUCKET",
+            messagingSenderId: "SEU_MESSAGING_SENDER_ID",
+            appId: "SEU_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const databaseRef = collection(db, "notas_transporte");
+
+        const barcodeInput = document.getElementById('barcode-input');
+        const scannedList = document.getElementById('scanned-list');
+
+        // Escuta e atualiza a lista e o dashboard em tempo real
+        const consultaRealtime = query(databaseRef, orderBy("timestamp", "desc"));
+        onSnapshot(consultaRealtime, (dados) => {
+            scannedList.innerHTML = "";
+            let pendentes = 0;
+            let concluidos = 0;
+
+            dados.forEach((documento) => {
+                const item = documento.data();
+                const id = documento.id;
+                const finalizado = item.status === "Concluído";
+
+                if (finalizado) concluidos++; else pendentes++;
+
+                const layoutItem = `
+                    <div class="history-item">
+                        <div class="item-left">
+                            <div class="status-indicator ${finalizado ? 'success' : ''}"></div>
+                            <div>
+                                <div class="nf-number">${item.numeroNF}</div>
+                                <div class="nf-details">${item.transportadora} | ${item.roteiro}</div>
+                            </div>
+                        </div>
+                        <div>
+                            ${finalizado 
+                                ? `<span class="text-concluido">✓ Concluído</span>` 
+                                : `<button class="btn-concluir" onclick="finalizarCarga('${id}')">✓ Concluir</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                scannedList.insertAdjacentHTML('beforeend', layoutItem);
+            });
+
+            document.getElementById('count-pendentes').textContent = pendentes;
+            document.getElementById('count-concluidos').textContent = concluidos;
+        });
+
+        // Evento de gatilho ao bipar ou digitar Enter
+        barcodeInput.addEventListener('keydown', async function(evento) {
+            if (evento.key === 'Enter') {
+                const valorLimpo = barcodeInput.value.trim();
+                if (valorLimpo) {
+                    try {
+                        await addDoc(databaseRef, {
