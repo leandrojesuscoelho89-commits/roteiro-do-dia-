@@ -7,8 +7,6 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background-color: #0b0f19; color: #ffffff; min-height: 100vh; padding-bottom: 40px; }
-        
-        /* Menu Superior */
         header { background-color: #0e1322; display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; border-bottom: 1px solid #1a233a; }
         .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #fff; }
         .logo-icon { background-color: #10b981; width: 24px; height: 24px; border-radius: 6px; display: inline-block; }
@@ -16,45 +14,31 @@
         nav button { background: none; border: none; color: #9ca3af; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: 0.2s; }
         nav button.active { background-color: #10b981; color: #000; }
         nav button:hover:not(.active) { color: #fff; background-color: #1f293d; }
-
-        /* Container de Telas */
         .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
         .view-section { display: none; }
         .view-section.active { display: block; }
         h2 { font-size: 24px; margin-bottom: 20px; font-weight: 700; }
-
-        /* Dashboard de Cards */
         .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px; }
         .dash-card { background-color: #0e1322; border: 1px solid #1a233a; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
         .card-info h3 { font-size: 11px; text-transform: uppercase; color: #6b7280; font-weight: 700; margin-bottom: 5px; }
         .card-info p { font-size: 28px; font-weight: bold; }
         .pct-circle { font-size: 24px; font-weight: bold; color: #10b981; background: rgba(16,185,129,0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #10b981; }
-
-        /* Formulários e Caixas */
         .box { background-color: #0e1322; border: 1px solid #1a233a; border-radius: 8px; padding: 20px; margin-bottom: 25px; }
         .row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
         .field { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 6px; }
         .field label { font-size: 11px; font-weight: bold; color: #6b7280; text-transform: uppercase; }
         select, input { background-color: #0b0f19; border: 1px solid #1a233a; color: #fff; padding: 12px; border-radius: 6px; font-size: 14px; outline: none; }
         select:focus, input:focus { border-color: #10b981; }
-        
-        /* Botões */
         .btn { background-color: #10b981; color: #000; border: none; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
         .btn:hover { background-color: #059669; }
         .btn-danger { background-color: rgba(239,68,68,0.1); border: 1px solid #ef4444; color: #ef4444; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
         .btn-danger:hover { background-color: #ef4444; color: #000; }
-
-        /* Listas e Tabelas */
         .list-item { background-color: #0e1322; border: 1px solid #1a233a; border-radius: 6px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
         .item-text { font-size: 15px; font-weight: 600; }
         .item-sub { font-size: 12px; color: #6b7280; margin-top: 3px; }
-        
-        /* Status Indicadores */
         .status-tag { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
         .status-tag.pendente { background-color: rgba(245,158,11,0.1); color: #f59e0b; }
         .status-tag.concluido { background-color: rgba(16,185,129,0.1); color: #10b981; }
-
-        /* Trava de Permissão */
         .admin-badge { background-color: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 10px; }
     </style>
 </head>
@@ -71,8 +55,6 @@
     </header>
 
     <div class="container">
-
-        <!-- TELA 1: PAINEL (DASHBOARD) -->
         <section id="view-painel" class="view-section active">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h2>Painel Geral</h2>
@@ -99,7 +81,6 @@
             </div>
         </section>
 
-        <!-- TELA 2: LEITURA DE NFs -->
         <section id="view-leitura" class="view-section">
             <h2>Leitura de NFs</h2>
             <div class="box">
@@ -129,7 +110,6 @@
             <div id="session-nf-list"></div>
         </section>
 
-        <!-- TELA 3: ROTEIROS -->
         <section id="view-roteiros" class="view-section">
             <div style="display:flex; justify-content:between; align-items:center; margin-bottom:20px; gap:20px;">
                 <h2 style="margin:0; flex:1;">Roteiros</h2>
@@ -141,7 +121,6 @@
             <div id="roteiros-lista"></div>
         </section>
 
-        <!-- TELA 4: TRANSPORTADORAS -->
         <section id="view-transportadoras" class="view-section">
             <div style="display:flex; justify-content:between; align-items:center; margin-bottom:20px; gap:20px;">
                 <h2 style="margin:0; flex:1;">Transportadoras</h2>
@@ -152,14 +131,25 @@
             </div>
             <div id="transportadoras-lista"></div>
         </section>
-
     </div>
 
     <script type="module">
         import { initializeApp } from "https://gstatic.com";
         import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy } from "https://gstatic.com";
 
-        // CONFIGURAÇÃO OFICIAL DO SEU PROJETO DO GOOGLE FIREBASE
         const firebaseConfig = {
             apiKey: "AIzaSyBKBVA9a33j6odO1zAnjRE0sedkSbP3UL4",
             authDomain: "://firebaseapp.com",
+            projectId: "roteiro-do-dia",
+            storageBucket: "roteiro-do-dia.firebasestorage.app",
+            messagingSenderId: "808156029721",
+            appId: "1:808156029721:web:fcf069fd5c629d9bcd1b88"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const colNotas = collection(db, "notas_transporte");
+        const colRoteiros = collection(db, "roteiros");
+        const colTransp = collection(db, "transportadoras");
+
