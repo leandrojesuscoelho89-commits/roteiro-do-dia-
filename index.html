@@ -39,13 +39,13 @@
         .status-tag { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
         .status-tag.pendente { background-color: rgba(245,158,11,0.1); color: #f59e0b; }
         .status-tag.concluido { background-color: rgba(16,185,129,0.1); color: #10b981; }
-        .admin-badge { background-color: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 10px; }
+        .admin-badge { background-color: #10b981; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 10px; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo"><span class="logo-icon"></span> Diário Roteiro <span id="view-mode" class="admin-badge">Modo Leitura</span></div>
+        <div class="logo"><span class="logo-icon"></span> Diário Roteiro <span id="view-mode" class="admin-badge">Modo Gestor (Edição)</span></div>
         <nav>
             <button onclick="switchView('painel')" id="nav-painel" class="active">Painel</button>
             <button onclick="switchView('leitura')" id="nav-leitura">Leitura</button>
@@ -99,8 +99,8 @@
                     <input type="text" id="barcode-input" placeholder="Aponte o leitor ou digite o código da NF + Enter" autofocus>
                 </div>
             </div>
-            <div class="box" id="admin-manual-nota" style="display:none;">
-                <h3 style="font-size:12px; color:#6b7280; text-transform:uppercase; margin-bottom:10px;">Cadastrar Nota Manualmente (Administrador)</h3>
+            <div class="box" id="admin-manual-nota">
+                <h3 style="font-size:12px; color:#6b7280; text-transform:uppercase; margin-bottom:10px;">Cadastrar Nota Manualmente</h3>
                 <div class="row">
                     <input type="text" id="manual-nf" placeholder="Número da NF" style="flex:1;">
                     <button class="btn" onclick="salvarNotaManual()">Cadastrar Nota</button>
@@ -113,7 +113,7 @@
         <section id="view-roteiros" class="view-section">
             <div style="display:flex; justify-content:between; align-items:center; margin-bottom:20px; gap:20px;">
                 <h2 style="margin:0; flex:1;">Roteiros</h2>
-                <div id="admin-roteiro-btn" style="display:none;">
+                <div id="admin-roteiro-btn">
                     <input type="text" id="novo-roteiro-nome" placeholder="Ex: Terça-feira, 16 de Junho - Manhã" style="width:300px; margin-right:10px;">
                     <button class="btn" onclick="criarRoteiro()">+ Novo Roteiro</button>
                 </div>
@@ -124,7 +124,7 @@
         <section id="view-transportadoras" class="view-section">
             <div style="display:flex; justify-content:between; align-items:center; margin-bottom:20px; gap:20px;">
                 <h2 style="margin:0; flex:1;">Transportadoras</h2>
-                <div id="admin-transp-btn" style="display:none;">
+                <div id="admin-transp-btn">
                     <input type="text" id="nova-transp-nome" placeholder="Nome da Transportadora" style="width:250px; margin-right:10px;">
                     <button class="btn" onclick="criarTransportadora()">+ Nova</button>
                 </div>
@@ -152,4 +152,6 @@
         const colNotas = collection(db, "notas_transporte");
         const colRoteiros = collection(db, "roteiros");
         const colTransp = collection(db, "transportadoras");
-
+        
+        let listaGlobalNotas = [];
+        let listaGlobalRoteiros = [];
